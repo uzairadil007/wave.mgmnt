@@ -250,7 +250,7 @@
   .topbar-actions{display:flex;flex-wrap:wrap;gap:10px;}
 
   /* Stat cards: icon cell + title bar, pixel number */
-  .stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:30px 0 40px;}
+  .stat-row{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:12px;margin:30px 0 40px;}
   .stat-box{display:flex;flex-direction:column;min-height:132px;background:var(--card);}
   .stat-box .label{display:flex;align-items:stretch;min-height:38px;background:var(--card-head);font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.06em;line-height:1.25;text-transform:uppercase;}
   .stat-box .ic{display:flex;align-items:center;justify-content:center;width:38px;flex:none;background:#111;color:var(--accent);}
@@ -259,8 +259,6 @@
   .stat-box .value{margin-top:auto;padding:14px 14px 13px;font-family:var(--px2);font-size:54px;line-height:.8;letter-spacing:.01em;}
   .stat-box .value span{margin-left:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--accent);}
 
-  .portal-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:34px;align-items:start;}
-  .portal-body.stretch{align-items:stretch;}
 
   /* Panels */
   .panel-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 14px;padding:22px 18px 14px;border-bottom:1.5px dashed var(--dash);}
@@ -298,37 +296,18 @@
   .legend-row{display:flex;flex-wrap:wrap;gap:8px 18px;padding:14px 18px 18px;border-top:1.5px dashed var(--dash);}
   .legend-item{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#55504D;}
   .legend-dot{width:11px;height:11px;border:1px solid var(--ink);}
+  @media (min-width:700px){
+    .cal-wrap{padding:18px 20px 22px;}
+    .cal-grid,.cal-weekdays{gap:8px;}
+    .cal-cell{aspect-ratio:1.3;padding:8px 8px 7px;}
+    .cal-cell .date-num{font-size:12px;}
+    .cal-post-tag{padding:4px 6px;font-size:9.5px;letter-spacing:.08em;}
+  }
 
   /* Headings that sit on the dark grid */
   .panel-mini-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px;}
   .panel-mini-head h2{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--stardust);}
   .panel-mini-head h2::after{content:'×××';margin-left:.9em;letter-spacing:.3em;color:var(--accent);}
-  .panel-mini-head a,.more-link{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border-bottom:1.5px solid currentColor;padding-bottom:2px;}
-  .panel-mini-head a:hover,.more-link:hover{color:var(--white);}
-
-  /* Posts waiting for review: taped photos */
-  .side-stack{display:flex;flex-direction:column;gap:24px;}
-  .post-card{
-    position:relative;padding:8px 8px 0;background:var(--white);color:var(--ink);
-    box-shadow:0 2px 3px rgba(0,0,0,.3),0 16px 26px -12px rgba(0,0,0,.9);
-    transform:rotate(var(--r,-1.2deg));transition:transform .4s var(--ease);
-  }
-  .post-card + .post-card{margin-top:30px;--r:1.2deg;}
-  @media (hover:hover){.post-card:hover{transform:rotate(0deg);}}
-  .post-thumb{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:radial-gradient(70% 80% at 50% 55%,#0D4659,#061920);}
-  .post-thumb .play{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:var(--accent);color:#000;}
-  .post-thumb .play svg{width:13px;height:13px;}
-  .post-thumb .platform-tag{position:absolute;top:9px;left:9px;padding:5px 11px;border-radius:999px;border:2px solid var(--white);background:var(--foggy-light);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.4);
-    font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1;transform:rotate(-3deg);}
-  .post-body{padding:11px 4px 12px;}
-  .post-body .pdate{font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#6A6360;}
-  .post-body .ptitle{margin:5px 0 11px;font-family:var(--hand);font-size:26px;line-height:1;}
-  .post-actions{display:flex;gap:8px;}
-  .post-actions button{flex:1;min-height:40px;padding:8px;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:0;
-    font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s;}
-  .post-actions .approve{background:var(--ink);color:var(--white);}
-  .post-actions .approve:hover{background:var(--indigo-light);border-color:var(--indigo-light);}
-  .post-actions button:not(.approve):hover{background:var(--rule);}
 
   /* Upload */
   .upload-sec{margin-top:44px;}
@@ -354,18 +333,6 @@
   .file-info .fname{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .file-info .fmeta{font-family:var(--mono);font-size:10px;letter-spacing:.02em;color:#6A6360;}
   .file-check{flex:none;color:var(--indigo-light);}
-  /* library: a dark card */
-  .panel.dark{background:var(--card);}
-  .panel.dark .panel-head{flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:0;padding:0;border:0;background:var(--card-head);}
-  .panel.dark .panel-head .ic{display:flex;align-items:center;justify-content:center;width:42px;min-height:42px;flex:none;background:#111;color:var(--accent);}
-  .panel.dark .panel-head .ic svg{width:15px;height:15px;}
-  .panel.dark .panel-head h2{display:flex;align-items:center;padding:6px 14px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;}
-  .panel.dark .file-list{padding:18px 16px 18px;}
-  .panel.dark .file-row{background:#111;border:0;}
-  .panel.dark .file-thumb{background:var(--card-head);}
-  .panel.dark .file-info .fmeta{color:var(--grey);}
-  .more-link{align-self:center;margin-top:8px;}
-
   /* Post detail: a taped note */
   .post-modal-overlay{
     display:none;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;padding:26px 20px;
@@ -409,18 +376,13 @@
     .topbar{align-items:stretch;gap:18px;margin-top:22px;}
     .topbar-actions{width:100%;gap:8px;}
     .topbar-actions > *{flex:1 1 150px;min-width:0;padding-right:10px;gap:10px;font-size:10.5px;letter-spacing:.08em;}
-    .stat-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:26px 0 34px;}
+    .stat-row{gap:10px;margin:26px 0 34px;}
     .stat-box{min-height:118px;}
     .stat-box .value{font-size:46px;padding:12px 12px 11px;}
-    .portal-body{grid-template-columns:minmax(0,1fr);gap:38px;}
     .upload-sec{margin-top:40px;}
   }
-  @media (min-width:600px) and (max-width:980px){
-    .side-stack > div{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;}
-    .panel-mini-head{grid-column:1/-1;}
-    .post-card + .post-card{margin-top:0;}
-  }
   @media (max-width:599px){
+    .stat-row{grid-template-columns:repeat(2,minmax(0,1fr));}
     .panel-head{padding:20px 14px 12px;}
     .month-label{display:none;}
     .cal-wrap{padding:14px 12px 16px;}
@@ -460,7 +422,6 @@
     <symbol id="px-gem" viewBox="0 0 9 9"><path d="M4 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM4 8h1v1h-1z" fill="currentColor"/></symbol>
     <symbol id="px-grid" viewBox="0 0 9 9"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z" fill="currentColor"/></symbol>
     <symbol id="px-left" viewBox="0 0 9 9"><path d="M5 0h1v1h-1zM6 0h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z" fill="currentColor"/></symbol>
-    <symbol id="px-post" viewBox="0 0 9 9"><path d="M0 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM0 8h1v1h-1z" fill="currentColor"/></symbol>
     <symbol id="px-right" viewBox="0 0 9 9"><path d="M2 0h1v1h-1zM3 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1z" fill="currentColor"/></symbol>
     <symbol id="px-upload" viewBox="0 0 9 9"><path d="M4 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM8 6h1v1h-1zM0 7h1v1h-1zM8 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z" fill="currentColor"/></symbol>
     <symbol id="px-x" viewBox="0 0 9 9"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z" fill="currentColor"/></symbol>
@@ -568,7 +529,7 @@
     <div class="topbar">
       <div>
         <h1>Content calendar</h1>
-        <p>Everything scheduled for Coach Maria — upload footage, track approvals, see what's live.</p>
+        <p>Everything scheduled for you — upload footage, track approvals, see what's live.</p>
       </div>
       <div class="topbar-actions">
         <button class="btn-outline">
@@ -592,84 +553,32 @@
         <div class="label"><span class="ic"><svg aria-hidden="true"><use href="#px-check"/></svg></span><span>Awaiting your review</span></div>
         <div class="value" id="statReviewCount">–</div>
       </div>
-      <div class="stat-box">
-        <div class="label"><span class="ic"><svg aria-hidden="true"><use href="#px-chart"/></svg></span><span>Avg. engagement</span></div>
-        <div class="value">6.2<span>+18%</span></div>
-      </div>
-      <div class="stat-box">
-        <div class="label"><span class="ic"><svg aria-hidden="true"><use href="#px-folder"/></svg></span><span>Drive storage used</span></div>
-        <div class="value">2.4<span>GB</span></div>
-      </div>
     </div>
 
-    <!-- BODY -->
-    <div class="portal-body">
-
-      <!-- LEFT: CALENDAR -->
-      <div class="panel sheet">
-        <i class="tape"></i><i class="tape b"></i>
-        <div class="panel-head">
-          <h2 id="calMonthTitle">Loading…</h2>
-          <div class="nav-arrows">
-            <button class="icon-btn" id="prevMonthBtn" aria-label="Previous month"><svg aria-hidden="true"><use href="#px-left"/></svg></button>
-            <span class="month-label" id="calRangeLabel"></span>
-            <button class="icon-btn" id="nextMonthBtn" aria-label="Next month"><svg aria-hidden="true"><use href="#px-right"/></svg></button>
-          </div>
-        </div>
-        <div class="cal-wrap">
-          <div class="cal-weekdays">
-            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-          </div>
-          <div class="cal-grid" id="calGrid">
-            <!-- filled in by JS from the posts table -->
-          </div>
-        </div>
-        <div class="legend-row">
-          <div class="legend-item"><div class="legend-dot ig"></div>Instagram</div>
-          <div class="legend-item"><div class="legend-dot tk"></div>TikTok</div>
-          <div class="legend-item"><div class="legend-dot yt"></div>YouTube</div>
-          <div class="legend-item"><div class="legend-dot review"></div>Needs your review</div>
+    <!-- CALENDAR -->
+    <div class="panel sheet">
+      <i class="tape"></i><i class="tape b"></i>
+      <div class="panel-head">
+        <h2 id="calMonthTitle">Loading…</h2>
+        <div class="nav-arrows">
+          <button class="icon-btn" id="prevMonthBtn" aria-label="Previous month"><svg aria-hidden="true"><use href="#px-left"/></svg></button>
+          <span class="month-label" id="calRangeLabel"></span>
+          <button class="icon-btn" id="nextMonthBtn" aria-label="Next month"><svg aria-hidden="true"><use href="#px-right"/></svg></button>
         </div>
       </div>
-
-      <!-- RIGHT: UPCOMING -->
-      <div class="side-stack">
-        <div>
-          <div class="panel-mini-head">
-            <h2>Needs your review</h2>
-            <a href="#">View all (3)</a>
-          </div>
-          <div class="post-card">
-            <i class="tape"></i><i class="tape b"></i>
-            <div class="post-thumb">
-              <span class="platform-tag">Instagram</span>
-              <div class="play"><svg aria-hidden="true"><use href="#px-post"/></svg></div>
-            </div>
-            <div class="post-body">
-              <div class="pdate">Posts Jun 25 · Reel</div>
-              <div class="ptitle">"3 cues to fix your squat depth"</div>
-              <div class="post-actions">
-                <button class="approve">Approve</button>
-                <button>Request edit</button>
-              </div>
-            </div>
-          </div>
-          <div class="post-card">
-            <i class="tape"></i><i class="tape b"></i>
-            <div class="post-thumb">
-              <span class="platform-tag">TikTok</span>
-              <div class="play"><svg aria-hidden="true"><use href="#px-post"/></svg></div>
-            </div>
-            <div class="post-body">
-              <div class="pdate">Posts Jun 24 · Short-form</div>
-              <div class="ptitle">Client transformation — 8 week recap</div>
-              <div class="post-actions">
-                <button class="approve">Approve</button>
-                <button>Request edit</button>
-              </div>
-            </div>
-          </div>
+      <div class="cal-wrap">
+        <div class="cal-weekdays">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
         </div>
+        <div class="cal-grid" id="calGrid">
+          <!-- filled in by JS from the posts table -->
+        </div>
+      </div>
+      <div class="legend-row">
+        <div class="legend-item"><div class="legend-dot ig"></div>Instagram</div>
+        <div class="legend-item"><div class="legend-dot tk"></div>TikTok</div>
+        <div class="legend-item"><div class="legend-dot yt"></div>YouTube</div>
+        <div class="legend-item"><div class="legend-dot review"></div>Needs your review</div>
       </div>
     </div>
 
@@ -695,77 +604,27 @@
         </div>
       </div>
 
-      <div class="portal-body stretch">
-
-        <div class="panel sheet ruled">
-          <i class="tape"></i><i class="tape b"></i>
-          <div class="panel-head">
-            <h2>Or upload here instead</h2>
-            <span class="hint">MP4, MOV, JPG, PNG · up to 2GB</span>
-          </div>
-          <div class="upload-zone" id="dropZone">
-            <div class="ic"><svg aria-hidden="true"><use href="#px-upload"/></svg></div>
-            <h3>Drag footage here, or browse</h3>
-            <p>Stored securely on wave.mgmnt — useful if you don't want to leave this page.</p>
-            <button class="upload-btn" id="browseBtn">
-              <i><svg aria-hidden="true"><use href="#px-folder"/></svg></i>
-              Browse files
-            </button>
-            <input type="file" id="fileInput" multiple>
-          </div>
-          <div class="file-list" id="fileList">
-            <div class="file-row">
-              <div class="file-thumb"><svg class="ico" aria-hidden="true"><use href="#px-post"/></svg></div>
-              <div class="file-info">
-                <div class="fname">gym_floor_clip_04.mov</div>
-                <div class="fmeta">184 MB · Uploaded 2 min ago</div>
-              </div>
-              <svg class="file-check ico" aria-hidden="true"><use href="#px-check"/></svg>
-            </div>
-
-            <div class="file-row">
-              <div class="file-thumb"><svg class="ico" aria-hidden="true"><use href="#px-grid"/></svg></div>
-              <div class="file-info">
-                <div class="fname">client_before_after_set2.jpg</div>
-                <div class="fmeta">6.1 MB · Uploaded 2 min ago</div>
-              </div>
-              <svg class="file-check ico" aria-hidden="true"><use href="#px-check"/></svg>
-            </div>
-          </div>
+      <div class="panel sheet ruled">
+        <i class="tape"></i><i class="tape b"></i>
+        <div class="panel-head">
+          <h2>Or upload here instead</h2>
+          <span class="hint">MP4, MOV, JPG, PNG · up to 2GB</span>
         </div>
-
-        <div class="panel dark">
-          <div class="panel-head">
-            <span class="ic"><svg aria-hidden="true"><use href="#px-grid"/></svg></span>
-            <h2>Recent from your library</h2>
-          </div>
-          <div class="file-list">
-            <div class="file-row">
-              <div class="file-thumb"><svg class="ico" aria-hidden="true"><use href="#px-post"/></svg></div>
-              <div class="file-info">
-                <div class="fname">deadlift_form_check.mp4</div>
-                <div class="fmeta">Edited &amp; scheduled for Jun 27</div>
-              </div>
-            </div>
-            <div class="file-row">
-              <div class="file-thumb"><svg class="ico" aria-hidden="true"><use href="#px-grid"/></svg></div>
-              <div class="file-info">
-                <div class="fname">testimonial_jake_w.jpg</div>
-                <div class="fmeta">In editing — ready Jun 26</div>
-              </div>
-            </div>
-            <div class="file-row">
-              <div class="file-thumb"><svg class="ico" aria-hidden="true"><use href="#px-post"/></svg></div>
-              <div class="file-info">
-                <div class="fname">morning_mobility_routine.mov</div>
-                <div class="fmeta">Posted Jun 19 · 4.1k views</div>
-              </div>
-            </div>
-            <a href="#" class="more-link">Open full library →</a>
-          </div>
+        <div class="upload-zone" id="dropZone">
+          <div class="ic"><svg aria-hidden="true"><use href="#px-upload"/></svg></div>
+          <h3>Drag footage here, or browse</h3>
+          <p>Stored securely on wave.mgmnt — useful if you don't want to leave this page.</p>
+          <button class="upload-btn" id="browseBtn">
+            <i><svg aria-hidden="true"><use href="#px-folder"/></svg></i>
+            Browse files
+          </button>
+          <input type="file" id="fileInput" multiple>
         </div>
-
+        <div class="file-list" id="fileList">
+          <!-- filled in by JS with this client's uploaded files -->
+        </div>
       </div>
+
     </div>
 
   </main>
